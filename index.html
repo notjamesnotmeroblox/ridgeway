@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ridgeway County — Interactive Map</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div id="map"></div>
+
+  <div id="sidebar" class="sidebar collapsed">
+    <button id="sidebar-close" onclick="closeSidebar()" aria-label="Close panel">✕</button>
+    <div id="sidebar-content">
+      <div class="sb-tag" id="sb-tag"></div>
+      <h2 id="sb-name"></h2>
+      <p id="sb-desc"></p>
+      <div id="sb-details"></div>
+    </div>
+  </div>
+
+  <div id="layer-control">
+    <div class="lc-title">Layers</div>
+    <label class="lc-row" data-layer="gov">
+      <span class="lc-dot" style="background:#4a6fa5"></span>
+      <span>Government</span>
+      <input type="checkbox" checked onchange="toggleLayer('gov', this.checked)" />
+      <span class="lc-toggle"></span>
+    </label>
+    <label class="lc-row" data-layer="transport">
+      <span class="lc-dot" style="background:#3a8a5a"></span>
+      <span>Transit</span>
+      <input type="checkbox" checked onchange="toggleLayer('transport', this.checked)" />
+      <span class="lc-toggle"></span>
+    </label>
+    <label class="lc-row" data-layer="poi">
+      <span class="lc-dot" style="background:#c0563a"></span>
+      <span>Points of interest</span>
+      <input type="checkbox" checked onchange="toggleLayer('poi', this.checked)" />
+      <span class="lc-toggle"></span>
+    </label>
+    <label class="lc-row" data-layer="residential">
+      <span class="lc-dot" style="background:#8a5aa0"></span>
+      <span>Residential</span>
+      <input type="checkbox" checked onchange="toggleLayer('residential', this.checked)" />
+      <span class="lc-toggle"></span>
+    </label>
+    <label class="lc-row" data-layer="streets">
+      <span class="lc-dot" style="background:#888"></span>
+      <span>Street names</span>
+      <input type="checkbox" checked onchange="toggleLayer('streets', this.checked)" />
+      <span class="lc-toggle"></span>
+    </label>
+    <label class="lc-row" data-layer="zones">
+      <span class="lc-dot" style="background:#4aaa6d; opacity:0.6"></span>
+      <span>District zones</span>
+      <input type="checkbox" checked onchange="toggleLayer('zones', this.checked)" />
+      <span class="lc-toggle"></span>
+    </label>
+  </div>
+
+  <div id="header">
+    <span class="hdr-county">Ridgeway County</span>
+    <span class="hdr-date">June 2026</span>
+  </div>
+
+  <div id="coords-display"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="map.js"></script>
+</body>
+</html>
